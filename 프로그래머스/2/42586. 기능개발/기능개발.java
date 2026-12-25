@@ -2,34 +2,32 @@ import java.util.*;
 
 class Solution {
     public int[] solution(int[] progresses, int[] speeds) {
-        
-        List<Integer> list = new ArrayList<>();
-        for (int i=0; i<speeds.length; i++) {
-            list.add((int)Math.ceil((double)(100-progresses[i])/speeds[i]));
-        }
-        
-        Deque<Integer> stack = new ArrayDeque<>();
         List<Integer> tmp = new ArrayList<>();
-        int cnt = 1;
-        for (int i=0; i<list.size(); i++) {
-            int num = list.get(i);
-            if (stack.isEmpty()) {
-                stack.push(num);
-            }
-            else if (stack.peek() >= num) {
+        int maxDay = 0;
+        int cnt = 0;
+
+        for (int i = 0; i < progresses.length; i++) {
+            int remain = 100 - progresses[i];
+            int day = (remain + speeds[i] - 1) / speeds[i];
+
+            if (i == 0) {
+                maxDay = day;
+                cnt = 1;
+            } else if (day <= maxDay) {
                 cnt++;
             } else {
-                stack.pop();
                 tmp.add(cnt);
-                stack.push(list.get(i));
+                maxDay = day;
                 cnt = 1;
             }
         }
-        
-        if (!stack.isEmpty()) tmp.add(cnt);
-        
+
+        if (cnt > 0) {
+            tmp.add(cnt);
+        }
+
         int[] answer = new int[tmp.size()];
-        for (int i=0; i<tmp.size(); i++) {
+        for (int i = 0; i < tmp.size(); i++) {
             answer[i] = tmp.get(i);
         }
         return answer;

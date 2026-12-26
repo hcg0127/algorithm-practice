@@ -5,9 +5,8 @@ class Solution {
         int mx1=0, mx2=0;
         
         for (int[] s : sizes) {
-            Arrays.sort(s);
-            mx1 = Math.max(s[0],mx1);
-            mx2 = Math.max(s[1],mx2);
+            mx1 = Math.max(mx1,Math.min(s[0],s[1]));
+            mx2 = Math.max(mx2,Math.max(s[0],s[1]));
         }
         return mx1 * mx2;
     }

@@ -8,9 +8,7 @@ class Solution {
         for (int i=0; i<n; i++) {
             ss[i] = String.valueOf(numbers[i]);
         }
-        Arrays.sort(ss,(a,b) -> {
-            return (b+a).compareTo(a+b);
-        });
+        Arrays.sort(ss,(a,b) -> (b+a).compareTo(a+b));
         
         if (ss[0].equals("0")) {
             return "0";

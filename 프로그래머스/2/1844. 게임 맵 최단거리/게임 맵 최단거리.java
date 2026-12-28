@@ -13,6 +13,7 @@ class Solution {
         
         while (!q.isEmpty()) {
             int[] cur = q.poll();
+            if (cur[0]==n-1 && cur[1]==m-1) return;
             
             for (int i=0; i<4; i++) {
                 int nx = cur[0] + dx[i], ny = cur[1] + dy[i];
